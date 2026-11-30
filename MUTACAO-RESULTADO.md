@@ -56,74 +56,46 @@
 > do CLAUDE.md) — este relatório LISTA buracos de rede; a decisão do que fazer com cada
 > um é de quem lê, e o registro dessa decisão vai para `MUTACAO-JULGAMENTOS.md`.
 
-Rodada **nº 1** · ciclo **1** · commit `22b312f` · 2026-11-23 21:49:24 (UTC) · tempo: **49min 1s**.
+Rodada **nº 2** · ciclo **1** · commit `22b312f` · 2026-11-30 22:14:22 (UTC) · tempo: **2min 5s**.
+
+## ✗ ESTA RODADA NÃO MEDIU NADA
+
+o CANÁRIO falhou em TZ=UTC: a suíte LIMPA, sem nenhuma mutação aplicada, não passou. Nada foi medido nesta rodada — nenhum número abaixo vale. A suíte tem teste vermelho no HEAD, ou o ambiente não roda a suíte. (Lembre que a bateria enxerga o HEAD COMMITADO, não o working tree.)
+
+**Não leia nenhum número abaixo como resultado.** Uma rodada que não mediu não pode parecer uma rodada com nota máxima — foi exatamente esse o defeito consertado na H4-G.
 
 ## Cobertura — o rodízio
 
-Universo de pontos de mutação: **452**. Já exercitados antes desta rodada (ciclo 1): **0**. Exercitados com veredito agora: **20**. Faltam **432** para fechar o ciclo — cerca de **22** rodada(s) no ritmo de 20 por rodada.
+Universo de pontos de mutação: **452**. Já exercitados antes desta rodada (ciclo 1): **20**. Exercitados com veredito agora: **0**. Faltam **432** para fechar o ciclo — cerca de **22** rodada(s) no ritmo de 20 por rodada.
 
 | Arquivo | Candidatos | Cobertos antes | Nesta rodada | Cobertos depois |
 |---|---:|---:|---:|---:|
-| src/lib/calc.js | 101 | 0 | 2 | 2 |
-| src/lib/fechamento.js | 27 | 0 | 2 | 2 |
-| src/lib/planoFinanceiro.js | 71 | 0 | 2 | 2 |
-| src/lib/dre.js | 4 | 0 | 2 | 2 |
-| src/lib/comparacaoCustos.js | 39 | 0 | 2 | 2 |
-| src/lib/receitaLiquida.js | 4 | 0 | 2 | 2 |
-| src/lib/precoLote.js | 5 | 0 | 2 | 2 |
-| src/lib/simulador.js | 4 | 0 | 2 | 2 |
-| src/lib/historico.js | 7 | 0 | 1 | 1 |
-| src/lib/protecao.js | 30 | 0 | 1 | 1 |
-| src/lib/storage.js | 67 | 0 | 1 | 1 |
-| src/lib/migracao.js | 93 | 0 | 1 | 1 |
-| **Total** | **452** | **0** | **20** | **20** |
+| src/lib/calc.js | 101 | 2 | 0 | 2 |
+| src/lib/fechamento.js | 27 | 2 | 0 | 2 |
+| src/lib/planoFinanceiro.js | 71 | 2 | 0 | 2 |
+| src/lib/dre.js | 4 | 2 | 0 | 2 |
+| src/lib/comparacaoCustos.js | 39 | 2 | 0 | 2 |
+| src/lib/receitaLiquida.js | 4 | 2 | 0 | 2 |
+| src/lib/precoLote.js | 5 | 2 | 0 | 2 |
+| src/lib/simulador.js | 4 | 2 | 0 | 2 |
+| src/lib/historico.js | 7 | 1 | 0 | 1 |
+| src/lib/protecao.js | 30 | 1 | 0 | 1 |
+| src/lib/storage.js | 67 | 1 | 0 | 1 |
+| src/lib/migracao.js | 93 | 1 | 0 | 1 |
+| **Total** | **452** | **20** | **0** | **20** |
 
 ## Resultado
 
-**19 MORTAS** (algum teste gritou) · **1 SOBREVIVEU** (nenhum teste gritou) · **0 ERROS** (não chegou a medir).
-
-Linha de base do canário: **4274 testes** coletados na suíte limpa. Toda rodada abaixo que "passou" com menos testes que isso foi classificada como ERRO, não como sobrevivência.
+**0 MORTAS** (algum teste gritou) · **0 SOBREVIVERAM** (nenhum teste gritou) · **0 ERROS** (não chegou a medir).
 
 ## SOBREVIVENTES
 
-1 mutação(ões) não fizeram nenhum teste falhar, em nenhum dos dois fusos. Cada uma é um buraco de rede: uma dessas contas pode ficar errada em produção sem nenhum teste avisar.
-
-### ⚠ ACHADOS ABERTOS — 1 sobrevivente(s) SEM julgamento
-
-Estes não têm decisão registrada em `MUTACAO-JULGAMENTOS.md`. Enquanto estiverem assim, a bateria sai com código 2. Julgar é escrever no arquivo à mão: EQUIVALENTE (a mutação não muda comportamento observável), QUASE-EQUIVALENTE (só diverge numa fronteira de medida zero), TESTE-FALTANDO (é buraco real — escreva o teste) ou ACEITO-COM-RISCO (decisão datada de quem pode decidir).
-
-#### `dre.js:56` — < → <=
-
-```js
-if (Math.abs(v) < 0.005) return DASH
-```
-
-O que muda: Um limite estrito ("menor que") passa a incluir o valor exatamente igual ao limite. Um caso de borda que antes caía de um lado passa a cair do outro.
+Nenhum. Toda mutação exercitada nesta rodada foi pega por algum teste, nos dois fusos.
 
 ## Tabela completa desta rodada
 
 | Arquivo | Linha | Mutação | Resultado | Fuso do veredito | Teste que matou (1º que falhou) |
 |---|---:|---|---|---|---|
-| calc.js | 20 (1º de 3) | `=== → !==` | MORTA | UTC | src/components/App.fio.test.jsx > App — o fio até o CÁLCULO (o número da tela é o do módulo puro) > o card da Home mostra o lucro realista que computeCenarios devolve |
-| calc.js | 20 (2º de 3) | `=== → !==` | MORTA | UTC | src/components/App.fio.test.jsx > App — o fio até o CÁLCULO (o número da tela é o do módulo puro) > o card da Home mostra o lucro realista que computeCenarios devolve |
-| fechamento.js | 144 | `- → +` | MORTA | UTC | src/lib/barPorPessoa.test.js > fechamento (integração): bar realizado segue pedido igual; previsto acompanha o modo > modo por pessoa: bar previsto = o bar calculado do realista (o número da DRE) |
-| fechamento.js | 145 | `> → >=` | MORTA | UTC | src/lib/fechamento.test.js > fechamentoReceita — estimado zero não divide > bilheteria estimada R$ 0 com realizado informado: desvio absoluto existe, desvioPct é null (nunca Infinity) |
-| planoFinanceiro.js | 118 | `+ → -` | MORTA | UTC | src/lib/avisoExportVerdade.test.js > o aviso do export diz a verdade — SEM contingência > toda linha de custo leva o ESTIMADO, nenhuma leva o realizado |
-| planoFinanceiro.js | 120 | `- → +` | MORTA | UTC | src/lib/avisoExportVerdade.test.js > o aviso do export diz a verdade — SEM contingência > toda linha de custo leva o ESTIMADO, nenhuma leva o realizado |
-| dre.js | 41 | `- → +` | MORTA | UTC | src/components/dreQueFecha.evidencia.test.jsx > o DRE soma na frente de quem lê > aba Cenários: as quatro contas da coluna fecham nos três cenários |
-| dre.js | 56 | `< → <=` | SOBREVIVEU | UTC e America/Sao_Paulo | — |
-| comparacaoCustos.js | 182 | `Math.round → Math.floor` | MORTA | UTC | src/lib/comparacaoCustos.test.js > achado 1 — resíduo de ponto flutuante não vira linha na tela > evento sem outras categorias: "Outras categorias" não aparece com R$ −1 |
-| comparacaoCustos.js | 182 | `* → /` | MORTA | UTC | src/lib/comparacaoCustos.test.js > coluna da previsão fecha no custo total exibido > fecha com valores redondos (o caso fácil, que já fechava) |
-| receitaLiquida.js | 42 | `=== → !==` | MORTA | UTC | src/components/quantidadeTravada.s6.test.jsx > S6 × #98 — dado inválido vence a trava, em todas as telas > soma que não cabe em OUTRO cenário (lote de R$ 1e306, realista travado em 1): cartão, DRE, legenda da apresentação e Home dizem "não dá para calcular" |
-| receitaLiquida.js | 43 | `* → /` | MORTA | UTC | src/components/App.fio.test.jsx > App — o fio até o CÁLCULO (o número da tela é o do módulo puro) > o card da Home mostra o lucro realista que computeCenarios devolve |
-| precoLote.js | 13 | `+ → -` | MORTA | UTC | src/lib/precoLote.test.js > paridade com as expressões antigas do JSX > caso 0 da grade |
-| precoLote.js | 20 | `* → /` | MORTA | UTC | src/components/ReportView.bilheteriaDoCenario.test.jsx > ReportView — a coluna Receita cala quando não pode provar o que promete (26/07/2026) > sumindo a de receita, entra a capacidade COM DESCONTO — e ela bate com efetivo × qtd |
-| simulador.js | 29 | `- → +` | MORTA | UTC | src/lib/simulador.test.js > valorEfetivo > campo ausente devolve o fallback de exibição |
-| simulador.js | 35 | `- → +` | MORTA | UTC | src/lib/simulador.test.js > simulacaoAtiva > valores explícitos iguais ao alvo (80/90/100) não contam como ativa |
-| historico.js | 98 | `> → >=` | MORTA | UTC | src/components/App.financeiroNoop.test.jsx > funil real do App preserva no-op da ponte > mesma referência não cria carimbo, save ou histórico |
-| protecao.js | 77 | `< → <=` | MORTA | UTC | src/lib/lixeiraNadaEmSilencio.test.js > proximoDescarteDaLixeira — o aviso que vem ANTES > lixeira cheia: diz quem vai ser expulso na próxima exclusão |
-| storage.js | 98 | `=== → !==` | MORTA | UTC | src/lib/leituraCorrompida.test.js > leitura corrompida — (a) o bruto é preservado > copia a string ilegível para uma chave de quarentena |
-| migracao.js | 130 (1º de 2) | `=== → !==` | MORTA | UTC | src/lib/migracao.test.js > migrarEvento (Sessão H — campo opcional financeiro) > vínculo válido é preservado por inteiro (carimbos incluídos) |
 
 ## Avisos da ferramenta (nada falha em silêncio)
 
@@ -136,6 +108,7 @@ O que muda: Um limite estrito ("menor que") passa a incluir o valor exatamente i
 | Rodada | Quando | Commit | Ciclo | Exercitadas | Mortas | Sobreviveram | Erros |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 1 | 2026-11-23 21:49:24 (UTC) | `22b312f` | 1 | 20 | 19 | 1 | 0 |
+| 2 | 2026-11-30 22:14:22 (UTC) | `22b312f` | 1 | 0 | 0 | 0 | 1 |
 
 ## Onde esta bateria roda sozinha
 

@@ -2,8 +2,8 @@
   "versao": 1,
   "_leia": "Ponto de parada da bateria de mutação (scripts/mutacao.mjs). Diz quais pontos JÁ foram exercitados, para a rodada seguinte pegar pontos DIFERENTES. Gerado por script — não edite à mão. Apagar este arquivo não quebra nada: só recomeça a cobertura do zero.",
   "ciclo": 1,
-  "rodadas": 1,
-  "atualizadoEm": "2026-11-23 21:49:24 (UTC)",
+  "rodadas": 2,
+  "atualizadoEm": "2026-11-30 22:14:22 (UTC)",
   "arquivos": {
     "calc.js": {
       "sha": "54e7edf285a789e5",
@@ -96,6 +96,16 @@
       "mortas": 19,
       "sobreviveram": 1,
       "erros": 0
+    },
+    {
+      "rodada": 2,
+      "em": "2026-11-30 22:14:22 (UTC)",
+      "commit": "22b312f",
+      "ciclo": 1,
+      "exercitadas": 0,
+      "mortas": 0,
+      "sobreviveram": 0,
+      "erros": 1
     }
   ]
 }
